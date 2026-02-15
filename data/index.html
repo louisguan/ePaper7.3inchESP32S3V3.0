@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7.3" E6全彩色電子紙上傳工具</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>7.3寸 E6全彩色电子電子紙圖片上傳</h1>
+        <button id="clear-screen-btn" class="button-danger">清空電子紙螢幕 (刷黑刷白)</button>
+
+        <!-- 步驟一 -->
+        <div id="step1-select">
+            <h2>步驟 1: 選擇圖片</h2>
+            <p>支援 JPG/PNG/BMP 格式。系統將引導您進行後續處理。</p>
+            <input type="file" id="file-input" accept="image/jpeg, image/png, image/bmp">
+        </div>
+
+        <!-- 步驟二 -->
+        <div id="step2-crop" class="hidden">
+            <h2>步驟 2: 編輯與裁切</h2>
+            <p>您可以先旋轉或翻轉圖片，然後再調整裁切框。</p>
+            <div class="cropper-container"><img id="cropper-image" src=""></div>
+            <div id="manipulation-buttons">
+                <button id="rotate-left-btn" class="button-secondary">向左旋轉</button>
+                <button id="rotate-right-btn" class="button-secondary">向右旋轉</button>
+                <button id="flip-h-btn" class="button-secondary">水平翻轉</button>
+                <button id="flip-v-btn" class="button-secondary">垂直翻轉</button>
+                <button id="reset-btn" class="button-secondary">重設</button>
+            </div>
+            <fieldset id="color-mode-selector">
+                <legend>色彩模式 (預覽)</legend>
+                <div class="radio-group">
+                    <input type="radio" id="mode-original" name="color-mode" value="original" checked>
+                    <label for="mode-original">原始色彩</label>
+                </div>
+                <div class="radio-group">
+                    <input type="radio" id="mode-7color" name="color-mode" value="7color">
+                    <label for="mode-7color">七色風格</label>
+                </div>
+                <!-- 修改與新增 -->
+                <div class="radio-group">
+                    <input type="radio" id="mode-floyd" name="color-mode" value="floyd">
+                    <label for="mode-floyd">Floyd-Steinberg 抖色</label>
+                </div>
+                <div class="radio-group">
+                    <input type="radio" id="mode-bayer" name="color-mode" value="bayer">
+                    <label for="mode-bayer">Bayer 抖動演算法</label>
+                </div>
+            </fieldset>
+            <button id="crop-button" class="button-primary">裁切並進入下一步</button>
+        </div>
+
+        <!-- 步驟三 -->
+        <div id="step3-upload" class="hidden">
+            <h2>步驟 3: 確認並上傳</h2>
+            <p>這是最終將發送到電子紙的圖像。</p>
+            <img id="final-preview" src="" alt="裁切後預覽">
+            <form id="upload-form">
+                <button type="submit" id="upload-button" class="button-primary">上傳到電子紙</button>
+            </form>
+        </div>
+        
+        <div id="status">請選擇一張圖片開始。</div>
+        <canvas id="image-canvas" style="display:none;"></canvas>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
